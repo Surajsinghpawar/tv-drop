@@ -8,6 +8,11 @@
 
 # TV Drop
 
+<p align="center">
+  <img src="screenshot.jpg" width="48%" alt="TV Drop lobby on Sony BRAVIA Android TV" />
+  <img src="screenshot-timer.jpg" width="48%" alt="TV Drop live countdown timer on Sony BRAVIA Android TV" />
+</p>
+
 A lightweight (**~70 KB**), zero-cloud, zero-third-party-library Android TV app that lets you beam **photos, giant glass notes, countdown timers, voice intercom notes, live TV screenshots, wallpapers, and links** straight to your TV.
 
 - **Guests (same Wi-Fi only):** Scan the on-TV QR code and enter the rotating 4-character session PIN.
