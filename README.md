@@ -60,6 +60,60 @@ Optional: to enable `/snap`, turn on **TV Drop Snapshot** under **Settings → A
 
 Open **TV Drop** on your TV, scan the QR code with your phone, open the **Setup** tab, and paste your BotFather token and numeric Telegram User ID. *(You can also supply compile-time defaults via git-ignored `telegram.local.properties` — see `telegram.local.properties.example`.)*
 
+## Use on Another Android TV / Google TV
+
+Works on **any Android TV or Google TV running Android 8.0 (API 26) or newer** — Sony, TCL, Xiaomi, Hisense, Philips, Nvidia Shield, Chromecast with Google TV, etc.
+
+### Step 1 — Enable ADB on the New TV
+1. Open **Settings → System → About** (or **Device Preferences → About**) and tap **Build** 7 times to unlock **Developer options**.
+2. Open **Developer options** and turn on **USB debugging** (or **Wireless debugging** on Google TV).
+3. Note the TV's **IP address** under **Settings → Network & Internet**.
+
+### Step 2 — Connect & Install TV Drop
+On your computer (inside this cloned repo, after building with `./gradlew assembleRelease` — or with your own built `app-release.apk`):
+
+```bash
+# If using USB debugging (port 5555):
+adb connect <TV_IP>:5555
+
+# OR if using Wireless debugging (pair once):
+adb pair <TV_IP>:<PAIRING_PORT> <PAIRING_CODE>
+adb connect <TV_IP>:<CONNECT_PORT>
+
+# Install TV Drop:
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+### Step 3 — Grant Optional Permissions (Recommended)
+Run these once so every feature works seamlessly (including after reboots):
+
+```bash
+adb shell pm grant com.suraj.tvdrop android.permission.POST_NOTIFICATIONS
+adb shell pm grant com.suraj.tvdrop android.permission.WRITE_SECURE_SETTINGS
+adb shell appops set com.suraj.tvdrop SYSTEM_ALERT_WINDOW allow
+adb shell appops write-settings
+adb shell dumpsys deviceidle whitelist +com.suraj.tvdrop
+```
+
+- **For `/snap` (live screenshots):** On the TV, open **Settings → Accessibility** and enable **TV Drop Snapshot** (does **not** filter remote keys or affect volume repeat).
+- **For `/say` (TTS voice):** Make sure **Speech Services by Google** (`com.google.android.tts`) is enabled on the TV.
+
+### Step 4 — Connect Your Telegram Bot (No Rebuild Needed!)
+1. In Telegram, create a bot via **`@BotFather`** → `/newbot` and copy the **Bot Token**.
+2. Get your numeric **User ID** from **`@userinfobot`**.
+3. Open **TV Drop** on the new TV → scan the QR code with your phone → tap the **Setup** tab.
+4. Paste your **Bot Token** and **Owner User ID**, then tap **Save & Restart Bot**.
+5. Send **`/panel`** to your bot in Telegram — all 40 commands autocomplete automatically!
+
+> **Using multiple TVs?** Create one separate Telegram bot per TV (e.g., `LivingRoomTVBot`, `BedroomTVBot`) so each TV has its own dedicated remote chat!
+
+### Step 5 — Standalone vs. CleanYourTV Launcher
+- **Standalone (any launcher):** Local Wi-Fi QR beaming, Telegram owner remote (`/panel`, `/toast`, `/say`, `/alert`, `/hud`, `/snap`, `/ambience`, `/brief`, `/queue`, `/away`, `/vol`, `/mute`, `/app`, `/sleep`, `/wifi`, `/dns`, `/remind`, `/daily`) all work identically.
+- **With [CleanYourTV](https://github.com/Gathin23/cleanyourtv):** Also adds the Home screen **TV Drop** module card and live Home wallpaper switching/rotation (`/wallpaper`, `/walladd`, `/wallrotate`, `/wallclear`).
+
+### Step 6 — Close ADB for Security
+When finished, turn **Wireless debugging** and **USB debugging** **Off** on the TV and tap **Revoke USB debugging authorizations**.
+
 ## Privacy & Security
 
 - Zero credentials are included in this repository.
