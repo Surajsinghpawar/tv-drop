@@ -1,3 +1,11 @@
+<p align="center">
+  <b>English</b> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <a href="README.mr.md">मराठी</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.fr.md">Français</a>
+</p>
+
 # TV Drop
 
 A lightweight (**~70 KB**), zero-cloud, zero-third-party-library Android TV app that lets you beam **photos, giant glass notes, countdown timers, voice intercom notes, live TV screenshots, wallpapers, and links** straight to your TV.
