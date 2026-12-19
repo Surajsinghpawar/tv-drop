@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+def tgProps = new Properties()
+def tgFile = rootProject.file('telegram.local.properties')
+if (tgFile.exists()) {
+    tgFile.withInputStream { tgProps.load(it) }
+}
+def tgToken = tgProps.getProperty('tg.botToken', '').replace('\\', '\\\\').replace('"', '\\"')
+def tgOwnerId = tgProps.getProperty('tg.ownerId', '0').trim()
+if (!tgOwnerId.matches('\\d+')) {
+    tgOwnerId = '0'
+}
+
+android {
+    namespace 'com.suraj.tvdrop'
+    compileSdk 34
+    buildFeatures {
+        aidl false
+        buildConfig true
+    }
+
+    defaultConfig {
+        applicationId 'com.suraj.tvdrop'
+        minSdk 26
+        targetSdk 34
+        versionCode 7
+        versionName '6.0'
+        buildConfigField 'String', 'TG_BOT_TOKEN', "\"${tgToken}\""
+        buildConfigField 'long', 'TG_OWNER_ID', "${tgOwnerId}L"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

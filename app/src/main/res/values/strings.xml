@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV Drop</string>
+    <string name="snap_service_desc">Lets the TV Drop owner send /snap from Telegram to view the current TV screen. Does not filter or read remote keys.</string>
+</resources>

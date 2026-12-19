@@ -1,0 +1,5 @@
+local.properties
+telegram.local.properties
+build/
+app/build/
+.gradle/

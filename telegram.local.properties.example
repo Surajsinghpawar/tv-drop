@@ -1,0 +1,5 @@
+# Optional compile-time defaults (copy to telegram.local.properties).
+# You can also leave this unset and configure your bot directly from the
+# TV Drop local Wi-Fi QR page (Setup tab) with no rebuild or reinstall!
+tg.botToken=
+tg.ownerId=0

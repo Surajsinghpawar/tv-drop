@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Deep midnight gradient-feel backdrop -->
+    <path
+        android:fillColor="#080F1E"
+        android:pathData="M0,0h320v180h-320z" />
+    <!-- Ambient blue glow circle -->
+    <path
+        android:fillColor="#224F9CFF"
+        android:pathData="M160,10a120,120 0 1,0 0,240a120,120 0 1,0 0,-240z" />
+    <path
+        android:fillColor="#187C5CFF"
+        android:pathData="M260,-30a100,100 0 1,0 0,200a100,100 0 1,0 0,-200z" />
+    <!-- Center icon: beaming waves + TV frame -->
+    <path
+        android:strokeColor="#38FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M120,62a50,50 0 0,1 80,0" />
+    <path
+        android:strokeColor="#6EB2FF"
+        android:strokeWidth="4"
+        android:fillColor="#11203B"
+        android:pathData="M126,64h68a8,8 0 0,1 8,8v38a8,8 0 0,1 -8,8h-68a8,8 0 0,1 -8,-8v-38a8,8 0 0,1 8,-8z" />
+    <path
+        android:strokeColor="#6EB2FF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M144,126h32" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M160,106v-26M149,90l11,-11l11,11" />
+    <!-- Subtle geometric accent bar -->
+    <path
+        android:fillColor="#88FFFFFF"
+        android:pathData="M128,148h64a3,3 0 0,1 0,6h-64a3,3 0 0,1 0,-6z" />
+</vector>
